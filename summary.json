@@ -1,0 +1,77 @@
+{
+  "dataset": "scikit-learn Wine dataset",
+  "dataset_shape": {
+    "samples": 178,
+    "features": 13,
+    "classes": [
+      "class_0",
+      "class_1",
+      "class_2"
+    ]
+  },
+  "split": {
+    "method": "stratified hold-out; 80% development pool / 20% final test",
+    "development_pool_samples": 142,
+    "test_samples": 36,
+    "random_state": 42
+  },
+  "selection": {
+    "method": "5-fold StratifiedKFold GridSearchCV on development pool",
+    "scoring": "macro F1",
+    "best_parameters": {
+      "tree__max_depth": 4,
+      "tree__min_samples_leaf": 1
+    },
+    "best_mean_cv_macro_f1": 0.9057585898643914
+  },
+  "test_metrics": {
+    "accuracy": 0.9444444444444444,
+    "macro_f1": 0.9457411645054665,
+    "confusion_matrix": [
+      [
+        11,
+        1,
+        0
+      ],
+      [
+        0,
+        14,
+        0
+      ],
+      [
+        0,
+        1,
+        9
+      ]
+    ],
+    "class_names": [
+      "class_0",
+      "class_1",
+      "class_2"
+    ]
+  },
+  "largest_class_error_observation": "The largest observed class error was actual 'class_0' predicted as 'class_1' (1 case(s)). A decision tree makes threshold-based splits; overlapping feature patterns can send a sample down a branch associated with another class.",
+  "regression_example": {
+    "actual": [
+      3.0,
+      -0.5,
+      2.0,
+      7.0
+    ],
+    "predicted": [
+      2.5,
+      0.0,
+      2.0,
+      8.0
+    ],
+    "MAE": 0.5,
+    "MSE": 0.375,
+    "RMSE": 0.6123724356957945,
+    "R2": 0.9486081370449679
+  },
+  "software": {
+    "python": "3.13.5",
+    "scikit_learn": "1.8.0",
+    "pandas": "2.2.3"
+  }
+}

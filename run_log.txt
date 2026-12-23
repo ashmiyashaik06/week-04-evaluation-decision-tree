@@ -1,0 +1,51 @@
+=== Required depth comparison ===
+ max_depth  mean_train_accuracy  mean_cv_accuracy  mean_cv_macro_f1
+         1             0.674274          0.626847          0.492802
+         3             0.996491          0.895074          0.898727
+         5             1.000000          0.902217          0.905483
+
+=== Selected configuration ===
+{'tree__max_depth': 4, 'tree__min_samples_leaf': 1}
+Best mean CV macro-F1: 0.9058
+Test accuracy: 0.9444
+Test macro-F1: 0.9457
+
+=== Labeled test confusion matrix (rows=actual, columns=predicted) ===
+         class_0  class_1  class_2
+class_0       11        1        0
+class_1        0       14        0
+class_2        0        1        9
+
+=== Per-class report ===
+              precision    recall  f1-score   support
+
+     class_0       1.00      0.92      0.96        12
+     class_1       0.88      1.00      0.93        14
+     class_2       1.00      0.90      0.95        10
+
+    accuracy                           0.94        36
+   macro avg       0.96      0.94      0.95        36
+weighted avg       0.95      0.94      0.94        36
+
+=== Class-error observation ===
+The largest observed class error was actual 'class_0' predicted as 'class_1' (1 case(s)). A decision tree makes threshold-based splits; overlapping feature patterns can send a sample down a branch associated with another class.
+
+=== Regression metrics example ===
+{
+  "actual": [
+    3.0,
+    -0.5,
+    2.0,
+    7.0
+  ],
+  "predicted": [
+    2.5,
+    0.0,
+    2.0,
+    8.0
+  ],
+  "MAE": 0.5,
+  "MSE": 0.375,
+  "RMSE": 0.6123724356957945,
+  "R2": 0.9486081370449679
+}
